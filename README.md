@@ -143,18 +143,6 @@ curl -H "Authorization: Bearer TOKEN" \
 - Reduzir polling_interval para 300s
 - Validar conectividade de rede
 
-## 🗓️ Roadmap
-
-### v0.0.31 (Q2 2025)
-- Métricas de performance rede
-- Integração Incident API
-- Dashboard security insights
-
-### v0.1.0 (Q3 2025)
-- Support Guardicore Reveal
-- Métricas de tráfego
-- Logs integration OpenPipeline
-
 ## 📄 Licença
 
 MIT License
