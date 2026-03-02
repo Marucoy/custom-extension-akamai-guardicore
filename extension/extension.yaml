@@ -1,0 +1,491 @@
+﻿name: custom:guardicore
+version: 0.0.30
+minDynatraceVersion: 1.329.0
+author:
+  name: Yamana
+
+python:
+  runtime:
+    module: custom_guardicore
+    version:
+      min: "3.10"
+  
+  activation:
+    remote:
+      path: activationSchema.json
+  
+  featureSets:
+    - featureSet: monitoring
+      metrics:
+        - key: guardicore.aggregator.status
+        - key: guardicore.aggregator.online
+        - key: guardicore.aggregator.offline
+        - key: guardicore.aggregator.degraded
+        - key: guardicore.aggregator.total
+        - key: guardicore.availability.percentage
+        - key: guardicore.healthscore.overall
+        - key: guardicore.healthscore.status
+        - key: guardicore.healthscore.version
+        - key: guardicore.healthscore.reporting
+        - key: guardicore.aggregator.version
+        - key: guardicore.version.count
+        - key: guardicore.aggregator.last_seen
+        - key: guardicore.aggregator.latency_minutes
+        - key: guardicore.aggregator.stale
+        - key: guardicore.aggregator.reporting_24h
+        - key: guardicore.aggregator.age_days
+        - key: guardicore.aggregator.agents_count
+        - key: guardicore.growth.rate
+        - key: guardicore.console.available
+        - key: guardicore.console.version
+
+metrics:
+  - key: guardicore.aggregator.status
+    metadata:
+      displayName: "Aggregator Status"
+      description: "Status by aggregator, if available = 1, otherwise 0"
+      sourceEntityType: guardicore:aggregator
+      unit: Count
+  - key: guardicore.aggregator.online
+    metadata:
+      displayName: "Aggregators Online"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.aggregator.offline
+    metadata:
+      displayName: "Aggregators Offline"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.aggregator.degraded
+    metadata:
+      displayName: "Aggregators Degraded"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.aggregator.total
+    metadata:
+      displayName: "Total Aggregators"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.availability.percentage
+    metadata:
+      displayName: "Availability Percentage"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.healthscore.overall
+    metadata:
+      displayName: "Health Score Overall"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.healthscore.status
+    metadata:
+      displayName: "Health Score - Status Component"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.healthscore.version
+    metadata:
+      displayName: "Health Score - Version Component"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.healthscore.reporting
+    metadata:
+      displayName: "Health Score - Reporting Component"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.aggregator.version
+    metadata:
+      displayName: "Aggregator Version"
+      sourceEntityType: guardicore:aggregator
+      unit: Count
+  - key: guardicore.version.count
+    metadata:
+      displayName: "Aggregators per Version"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.aggregator.last_seen
+    metadata:
+      displayName: "Last Seen (Days Ago)"
+      sourceEntityType: guardicore:aggregator
+      unit: Day
+  - key: guardicore.aggregator.latency_minutes
+    metadata:
+      displayName: "Communication Latency"
+      sourceEntityType: guardicore:aggregator
+      unit: Second
+  - key: guardicore.aggregator.stale
+    metadata:
+      displayName: "Stale Aggregators"
+      sourceEntityType: guardicore:aggregator
+      unit: Count
+  - key: guardicore.aggregator.reporting_24h
+    metadata:
+      displayName: "Aggregators Reporting (24h)"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.aggregator.age_days
+    metadata:
+      displayName: "Aggregator Age"
+      sourceEntityType: guardicore:aggregator
+      unit: Day
+  - key: guardicore.aggregator.agents_count
+    metadata:
+      displayName: "Agents Count per Aggregator"
+      description: "Number of agents connected to each aggregator"
+      sourceEntityType: guardicore:aggregator
+      unit: Count
+  - key: guardicore.growth.rate
+    metadata:
+      displayName: "Growth Rate"
+      sourceEntityType: guardicore:console
+      unit: Percent
+  - key: guardicore.console.available
+    metadata:
+      displayName: "Console Available"
+      sourceEntityType: guardicore:console
+      unit: Count
+  - key: guardicore.console.version
+    metadata:
+      displayName: "Console Version"
+      sourceEntityType: guardicore:console
+      unit: Count
+
+topology:
+  types:
+    - name: guardicore:console
+      displayName: "Guardicore Console"
+      enabled: true
+      rules:
+        - idPattern: "guardicore_console_{business_unit}"
+          instanceNamePattern: "{business_unit}"
+          sources:
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.console)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator.online)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator.offline)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator.total)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator.stale)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator.reporting)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.availability)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.healthscore)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.version.count)"
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.growth)"
+          attributes:
+            - key: console_url
+              displayName: "Console URL"
+              pattern: "{console_url}"
+            - key: customer_name
+              displayName: "Customer Name"
+              pattern: "{customer_name}"
+            - key: business_unit
+              displayName: "Business Unit"
+              pattern: "{business_unit}"
+            - key: version
+              displayName: "Console Version"
+              pattern: "{version}"
+          requiredDimensions:
+            - key: business_unit
+    
+    - name: guardicore:aggregator
+      displayName: "Guardicore Aggregator"
+      enabled: true
+      rules:
+        - idPattern: "guardicore_aggregator_{hostname}"
+          instanceNamePattern: "{hostname}"
+          sources:
+            - sourceType: Metrics
+              condition: "$prefix(guardicore.aggregator)"
+          attributes:
+            - key: hostname
+              displayName: "Hostname"
+              pattern: "{hostname}"
+            - key: cluster
+              displayName: "Cluster"
+              pattern: "{cluster}"
+            - key: business_unit
+              displayName: "Business Unit"
+              pattern: "{business_unit}"
+            - key: status
+              displayName: "Status"
+              pattern: "{status}"
+            - key: version
+              displayName: "Version"
+              pattern: "{version}"
+            - key: ip_address
+              displayName: "Ip Address"
+              pattern: "{ip_address}"
+          requiredDimensions:
+            - key: hostname
+
+    - name: guardicore:cluster
+      displayName: "Guardicore Cluster"
+      enabled: true
+      rules:
+        - idPattern: "guardicore_cluster_{cluster}"
+          instanceNamePattern: "{cluster}"
+          sources:
+            - sourceType: Metrics
+              condition: "$prefix(guardicore)"
+          attributes:
+            - key: cluster
+              displayName: "Cluster Name"
+              pattern: "{cluster}"
+          requiredDimensions:
+            - key: cluster
+  
+  relationships:
+    - typeOfRelation: PART_OF
+      fromType: guardicore:aggregator
+      toType: guardicore:console
+      sources:
+        - sourceType: Metrics
+          condition: "$eq(business_unit)"
+    
+    - typeOfRelation: RUNS_ON
+      fromType: guardicore:aggregator
+      toType: guardicore:cluster
+      sources:
+        - sourceType: Metrics
+          condition: "$eq(cluster)"
+    
+    - typeOfRelation: CHILD_OF
+      fromType: guardicore:console
+      toType: guardicore:cluster
+      sources:
+        - sourceType: Metrics
+          condition: "$eq(business_unit)"
+
+screens:
+  - entityType: guardicore:console
+    listSettings:
+      staticContent:
+        showGlobalFilter: false
+        header:
+          title: Guardicore Consoles
+          description: List of all Guardicore Consoles
+        hideDefaultBreadcrumb: true
+        breadcrumbs:
+          - type: NOOP
+            displayName: Guardicore Consoles
+      layout:
+        autoGenerate: false
+        cards:
+          - key: guardicore_console_list
+            type: ENTITIES_LIST
+          - type: INJECTIONS
+    
+    detailsSettings:
+      target: BOTH
+      staticContent:
+        showProblems: true
+        showProperties: true
+        showTags: true
+        showGlobalFilter: false
+        showAddTag: true
+        breadcrumbs:
+          - type: NOOP
+            displayName: Guardicore
+          - type: ENTITY_LIST_REF
+            entityType: guardicore:console
+            displayName: Consoles
+      layout:
+        autoGenerate: false
+        cards:
+          - key: console_overview
+            type: CHART_GROUP
+          - key: console_aggregators
+            type: ENTITIES_LIST
+          - type: INJECTIONS
+    
+    chartsCards:
+      - key: console_overview
+        target: BOTH
+        displayName: Console Metrics
+        mode: NORMAL
+        numberOfVisibleCharts: 4
+        chartsInRow: 2
+        charts:
+          - displayName: Health Score
+            visualizationType: SINGLE_VALUE
+            singleValueConfig:
+              metric:
+                metricSelector: guardicore.healthscore.overall:splitBy()
+                dqlQuery: |-
+                  timeseries health=avg(guardicore.healthscore.overall),by:{`dt.entity.guardicore:console`},filter:{`dt.entity.guardicore:console`==$(entityId)}
+              showTrend: true
+          
+          - displayName: Availability
+            visualizationType: SINGLE_VALUE
+            singleValueConfig:
+              metric:
+                metricSelector: guardicore.availability.percentage:splitBy()
+                dqlQuery: |-
+                  timeseries availability=avg(guardicore.availability.percentage),by:{`dt.entity.guardicore:console`},filter:{`dt.entity.guardicore:console`==$(entityId)}
+              showTrend: true
+          
+          - displayName: Aggregator Status
+            visualizationType: GRAPH_CHART
+            graphChartConfig:
+              metrics:
+                - metricSelector: guardicore.aggregator.online:splitBy()
+                  dqlQuery: |-
+                    timeseries online=sum(guardicore.aggregator.online),by:{`dt.entity.guardicore:console`},filter:{`dt.entity.guardicore:console`==$(entityId)}
+                  visualization:
+                    displayName: Online
+                    seriesType: AREA
+                - metricSelector: guardicore.aggregator.offline:splitBy()
+                  dqlQuery: |-
+                    timeseries offline=sum(guardicore.aggregator.offline),by:{`dt.entity.guardicore:console`},filter:{`dt.entity.guardicore:console`==$(entityId)}
+                  visualization:
+                    displayName: Offline
+                    seriesType: AREA
+    
+    entitiesListCards:
+      - key: guardicore_console_list
+        pageSize: 15
+        displayName: Guardicore Consoles
+        displayCharts: false
+        enableDetailsExpandability: true
+        numberOfVisibleCharts: 2
+        displayIcons: true
+        columns:
+          - type: ATTRIBUTE
+            attribute:
+              key: version
+              displayName: "Console Version"
+          - type: RELATION
+            relation:
+              entitySelectorTemplate: type(guardicore:cluster),toRelationships.isChildOf($(entityConditions))
+              displayName: Clusters
+              displayAmount: true
+          - type: RELATION
+            relation:
+              entitySelectorTemplate: type(guardicore:aggregator),toRelationships.isPartOf($(entityConditions))
+              displayName: Aggregators
+              displayAmount: true
+        charts: []
+      
+      - key: console_aggregators
+        pageSize: 10
+        displayName: Aggregators
+        displayCharts: false
+        enableDetailsExpandability: true
+        numberOfVisibleCharts: 2
+        displayIcons: true
+        entitySelectorTemplate: type(guardicore:aggregator),toRelationships.isPartOf($(entityConditions))
+        columns:
+          - type: ATTRIBUTE
+            attribute:
+              key: status
+              displayName: Status
+          - type: ATTRIBUTE
+            attribute:
+              key: version
+              displayName: Version
+        charts: []
+
+  - entityType: guardicore:aggregator
+    detailsSettings:
+      target: BOTH
+      staticContent:
+        showProblems: true
+        showProperties: true
+        showTags: true
+        showGlobalFilter: false
+        showAddTag: true
+        breadcrumbs:
+          - type: NOOP
+            displayName: Guardicore
+          - type: ENTITY_LIST_REF
+            entityType: guardicore:console
+            displayName: Consoles
+          - type: ENTITY_REF
+            entitySelectorTemplate: type(guardicore:console),toRelationships.isPartOf($(entityConditions))
+          - type: ENTITY_LIST_REF
+            entityType: guardicore:aggregator
+            displayName: Aggregators
+      layout:
+        autoGenerate: false
+        cards:
+          - key: aggregator_metrics
+            type: CHART_GROUP
+          - type: INJECTIONS
+    
+    chartsCards:
+      - key: aggregator_metrics
+        target: BOTH
+        displayName: Aggregator Details
+        mode: NORMAL
+        numberOfVisibleCharts: 2
+        chartsInRow: 2
+        charts:
+          - displayName: Status
+            visualizationType: SINGLE_VALUE
+            singleValueConfig:
+              metric:
+                metricSelector: guardicore.aggregator.status:splitBy()
+                dqlQuery: |-
+                  timeseries status=last(guardicore.aggregator.status),by:{`dt.entity.guardicore:aggregator`},filter:{`dt.entity.guardicore:aggregator`==$(entityId)}
+          
+          - displayName: Last Seen
+            visualizationType: SINGLE_VALUE
+            singleValueConfig:
+              metric:
+                metricSelector: guardicore.aggregator.last_seen:splitBy()
+                dqlQuery: |-
+                  timeseries last_seen=last(guardicore.aggregator.last_seen),by:{`dt.entity.guardicore:aggregator`},filter:{`dt.entity.guardicore:aggregator`==$(entityId)}
+    
+    listSettings:
+      staticContent:
+        showGlobalFilter: false
+        header:
+          title: Guardicore Aggregators
+          description: List of all Guardicore Aggregators
+      layout:
+        autoGenerate: false
+        cards:
+          - key: guardicore_aggregator_list
+            type: ENTITIES_LIST
+          - type: INJECTIONS
+    
+    entitiesListCards:
+      - key: guardicore_aggregator_list
+        pageSize: 15
+        displayName: "Guardicore Aggregators"
+        displayCharts: false
+        enableDetailsExpandability: true
+        numberOfVisibleCharts: 2
+        displayIcons: true
+        columns:
+          - type: RELATION
+            relation:
+              entitySelectorTemplate: type(guardicore:console),toRelationships.isPartOf($(entityConditions))
+              displayName: Console
+          - type: ATTRIBUTE
+            attribute:
+              key: cluster
+              displayName: Cluster
+          - type: ATTRIBUTE
+            attribute:
+              key: status
+              displayName: Status
+          - type: ATTRIBUTE
+            attribute:
+              key: version
+              displayName: Version
+        charts: []
+
+dashboards:
+  - path: dashboards/overview_dashboard.json
+
+documents:
+  dashboards:
+    - displayName: GuardiCore Overview
+      path: documents/guardicore_overview.dashboard.json

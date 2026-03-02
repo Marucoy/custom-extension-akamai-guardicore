@@ -1,0 +1,614 @@
+{
+    "version": 20,
+    "variables": [],
+    "tiles": {
+        "1": {
+            "type": "markdown",
+            "content": "# Overview of GuardiCore extension data\nStart here to navigate to the extension configuration and entity pages to view charts displaying data collected.\n\n ----\n\n##### [⚙️ Configure Extension](/ui/apps/dynatrace.extensions.manager/configurations/custom:guardicore/configs)\n##### [📖 Documentation](/ui/apps/dynatrace.extensions.manager/configurations/custom:guardicore/details)"
+        },
+        "2": {
+            "type": "markdown",
+            "content": "![Dynatrace Logo](data:image/jpeg;base64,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vJQYRMpCyaRsw1QSJjDmlJEGAKmSIZjkTYBhxBYuIKmSG5Pkv1UUXsnRPmiCp9DnZfKaR59jzWlO2I1BMCpuz68SmwOUATLJCRCYolAey6AwiXHEs4diTMQOdQ8IMQOCmtql/obIhFN10IYG9DrbxFioWSpA+Vk16PYgGDD2JrnDbRPSOPp/UclAgg1HCmzADkqNLV+ep/EECqA9roiIQ/U/saxLombSuU9T/TB8R0mE6oi7A6Tk6Ah7djNndMAaC0HUKj2xczdqPqaA/KdrLosBcmz1JqTogzOUc7nOeyYEIh2C4LG84V5JXwzXLUHuqYhiJeCZor2zMFKGIn5p+71KsAgM9MErquDIiZor6l8FUlgmXNEB4ZVmYhWqi5VRtwHPVsBFDyXgCBHLwQJz/oRNHRRh/IlE5iwO26K9vaBmoMkdimTDUoGLqRWbhQB1ZErMAiRcGnyviko1wWGrReoyvlYJ8MUOHGDgQhELFD6Q6ygc+nwgyCgHRFMsAfQsJeCKWKosGHRyhf8AplCKp7ELhgGKEDKCGLAs5TxLwQlJYoDoAAUWxTQDOITgRir2WMSCE0LgGILI54ttMwOiCodr35IzAMgImgI69UH+8q7URGBKIRdzzIZfRLjqjEqxupo6r82BN8B0ATKsys6/RCaYOZjsc3RaCTACwO3fkBugDnHJnYjuTatBRUuMB3YAf4X/2gAMAwEAAgADAAAAEPPPPPPPPPPPPPPPPPOJbMPPPPPPPPP/AD3y/wA+888885e0/u1mN88888pn488Ic888888pYr89p8888888ruO26Ot3888888e1e8w488888888s4vd888888888888y788888008480IY21+8888MMM8pVd8N88888888888888//EACURAQACAQMEAgIDAAAAAAAAAAEAESEwMVEQQWGBIHFAkbHh8P/aAAgBAwEBPxD8J8mBClTorshZS+iBTHMxt8jeDLgmI3jM2WY3vHdvyN+mzoLZMS6BvLmzokUDoG8uOd48IJgCPCJXzEQR+Dwm+icoiKuqUyGQMtcvYPKh5ngSAi/36s1Az4BT1N4LWtlFjUpbpCk3eQsEay0K9jC4BF5CjTTWOcfcCID5ffEp1UFtGqC+OP8AVo2tGi/Ap3KaeRKeSGDoADuCGl75M/bMgXc9v1veKyXKKDuPftX+rX7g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)"
+        },
+        "3": {
+            "type": "markdown",
+            "content": "### Currently Monitoring\n",
+            "title": ""
+        },
+        "4": {
+            "title": "Guardicore Console",
+            "type": "data",
+            "query": "fetch `dt.entity.guardicore:console`\n| summarize count()",
+            "visualization": "singleValue",
+            "visualizationSettings": {
+                "singleValue": {
+                    "labelMode": "none",
+                    "label": "count()",
+                    "recordField": "count()",
+                    "colorThresholdTarget": "background",
+                    "sparklineSettings": {
+                        "isVisible": false,
+                        "variant": "area",
+                        "record": "host_info",
+                        "showTicks": true
+                    },
+                    "trend": {
+                        "isVisible": false
+                    }
+                },
+                "thresholds": [
+                    {
+                        "id": "0",
+                        "title": "",
+                        "field": "count()",
+                        "rules": [
+                            {
+                                "id": 3,
+                                "color": {
+                                    "Default": "var(--dt-colors-charts-categorical-color-01-default, #134fc9)"
+                                },
+                                "comparator": ">",
+                                "label": "",
+                                "value": 0
+                            }
+                        ],
+                        "isEnabled": true
+                    }
+                ],
+                "unitsOverrides": [
+                    {
+                        "identifier": "host_info.single_value",
+                        "unitCategory": "unspecified",
+                        "baseUnit": "count",
+                        "displayUnit": "",
+                        "decimals": 0,
+                        "suffix": "",
+                        "delimiter": false,
+                        "added": 0,
+                        "id": "host_info.single_value"
+                    }
+                ]
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "5": {
+            "title": "Guardicore Aggregator",
+            "type": "data",
+            "query": "fetch `dt.entity.guardicore:aggregator`\n| summarize count()",
+            "visualization": "singleValue",
+            "visualizationSettings": {
+                "singleValue": {
+                    "labelMode": "none",
+                    "label": "count()",
+                    "recordField": "count()",
+                    "colorThresholdTarget": "background",
+                    "sparklineSettings": {
+                        "isVisible": false,
+                        "variant": "area",
+                        "record": "host_info",
+                        "showTicks": true
+                    },
+                    "trend": {
+                        "isVisible": false
+                    }
+                },
+                "thresholds": [
+                    {
+                        "id": "0",
+                        "title": "",
+                        "field": "count()",
+                        "rules": [
+                            {
+                                "id": 3,
+                                "color": {
+                                    "Default": "var(--dt-colors-charts-categorical-color-01-default, #134fc9)"
+                                },
+                                "comparator": ">",
+                                "label": "",
+                                "value": 0
+                            }
+                        ],
+                        "isEnabled": true
+                    }
+                ],
+                "unitsOverrides": [
+                    {
+                        "identifier": "host_info.single_value",
+                        "unitCategory": "unspecified",
+                        "baseUnit": "count",
+                        "displayUnit": "",
+                        "decimals": 0,
+                        "suffix": "",
+                        "delimiter": false,
+                        "added": 0,
+                        "id": "host_info.single_value"
+                    }
+                ]
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "6": {
+            "title": "Guardicore Cluster",
+            "type": "data",
+            "query": "fetch `dt.entity.guardicore:cluster`\n| summarize count()",
+            "visualization": "singleValue",
+            "visualizationSettings": {
+                "singleValue": {
+                    "labelMode": "none",
+                    "label": "count()",
+                    "recordField": "count()",
+                    "colorThresholdTarget": "background",
+                    "sparklineSettings": {
+                        "isVisible": false,
+                        "variant": "area",
+                        "record": "host_info",
+                        "showTicks": true
+                    },
+                    "trend": {
+                        "isVisible": false
+                    }
+                },
+                "thresholds": [
+                    {
+                        "id": "0",
+                        "title": "",
+                        "field": "count()",
+                        "rules": [
+                            {
+                                "id": 3,
+                                "color": {
+                                    "Default": "var(--dt-colors-charts-categorical-color-01-default, #134fc9)"
+                                },
+                                "comparator": ">",
+                                "label": "",
+                                "value": 0
+                            }
+                        ],
+                        "isEnabled": true
+                    }
+                ],
+                "unitsOverrides": [
+                    {
+                        "identifier": "host_info.single_value",
+                        "unitCategory": "unspecified",
+                        "baseUnit": "count",
+                        "displayUnit": "",
+                        "decimals": 0,
+                        "suffix": "",
+                        "delimiter": false,
+                        "added": 0,
+                        "id": "host_info.single_value"
+                    }
+                ]
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "7": {
+            "type": "markdown",
+            "content": "#### 🔗 Navigate to entities:\n* [Guardicore Console](/ui/apps/dynatrace.classic.technologies/ui/entity/list/guardicore:console)\n* [Guardicore Aggregator](/ui/apps/dynatrace.classic.technologies/ui/entity/list/guardicore:aggregator)\n* [Guardicore Cluster](/ui/apps/dynatrace.classic.technologies/ui/entity/list/guardicore:cluster)"
+        },
+        "8": {
+            "type": "markdown",
+            "content": "\n"
+        },
+        "9": {
+            "type": "markdown",
+            "content": "## Metric Summary 📈\n"
+        },
+        "10": {
+            "type": "markdown",
+            "content": "### Guardicore Aggregator"
+        },
+        "11": {
+            "title": "Summary - last value",
+            "type": "data",
+            "query": "timeseries {\n  metric1=avg(`guardicore.aggregator.status`),\n  metric2=avg(`guardicore.aggregator.version`)\n},\nby: {`dt.entity.guardicore:aggregator`}\n| fieldsAdd entity_name = entityName(`dt.entity.guardicore:aggregator`)\n| fieldsAdd entity_id = `dt.entity.guardicore:aggregator`\n| fieldsAdd entity_url = concat(\"/ui/apps/dynatrace.classic.technologies/ui/entity/\", entity_id)\n| fieldsAdd entity = concat(\"[\", entity_name, \"]\", \"(\", entity_url, \")\")\n| fieldsAdd `Aggregator Status` = arrayLast(metric1)\n| fieldsAdd `Aggregator Version` = arrayLast(metric2)\n| sort entity_name asc\n| fields entity, `Aggregator Status`, `Aggregator Version`\n| limit 20",
+            "visualization": "table",
+            "visualizationSettings": {
+                "table": {
+                    "columnTypeOverrides": [
+                        {
+                            "id": 913702.4000000004,
+                            "fields": [
+                                "entity"
+                            ],
+                            "value": "markdown"
+                        }
+                    ]
+                },
+                "autoSelectVisualization": false,
+                "thresholds": []
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "12": {
+            "title": "Aggregator Status",
+            "type": "data",
+            "query": "timeseries average = avg(`guardicore.aggregator.status`), by: {`dt.entity.guardicore:aggregator`}\n| sort arrayAvg(average) desc\n| fieldsAdd name=entityName(`dt.entity.guardicore:aggregator`)\n| fieldsAdd name = coalesce(name, \"environment\")\n| fieldsRemove `dt.entity.guardicore:aggregator`\n| limit 20",
+            "visualization": "lineChart",
+            "visualizationSettings": {
+                "chartSettings": {
+                    "truncationMode": "middle",
+                    "leftYAxisSettings": {
+                        "label": "Aggregator Status",
+                        "isLabelVisible": true
+                    },
+                    "xAxisLabel": "timeframe",
+                    "xAxisScaling": "analyzedTimeframe",
+                    "fieldMapping": {
+                        "leftAxisValues": [
+                            "average"
+                        ],
+                        "timestamp": "timeframe"
+                    }
+                },
+                "autoSelectVisualization": true,
+                "thresholds": [],
+                "dataMapping": {
+                    "displayedFields": [
+                        "name"
+                    ]
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "13": {
+            "title": "Aggregator Version",
+            "type": "data",
+            "query": "timeseries average = avg(`guardicore.aggregator.version`), by: {`dt.entity.guardicore:aggregator`}\n| sort arrayAvg(average) desc\n| fieldsAdd name=entityName(`dt.entity.guardicore:aggregator`)\n| fieldsAdd name = coalesce(name, \"environment\")\n| fieldsRemove `dt.entity.guardicore:aggregator`\n| limit 20",
+            "visualization": "lineChart",
+            "visualizationSettings": {
+                "chartSettings": {
+                    "truncationMode": "middle",
+                    "leftYAxisSettings": {
+                        "label": "Aggregator Version",
+                        "isLabelVisible": true
+                    },
+                    "xAxisLabel": "timeframe",
+                    "xAxisScaling": "analyzedTimeframe",
+                    "fieldMapping": {
+                        "leftAxisValues": [
+                            "average"
+                        ],
+                        "timestamp": "timeframe"
+                    }
+                },
+                "autoSelectVisualization": true,
+                "thresholds": [],
+                "dataMapping": {
+                    "displayedFields": [
+                        "name"
+                    ]
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "14": {
+            "type": "markdown",
+            "content": "\n"
+        },
+        "15": {
+            "type": "markdown",
+            "content": "### Guardicore Console"
+        },
+        "16": {
+            "title": "Summary - last value",
+            "type": "data",
+            "query": "timeseries {\n  metric1=avg(`guardicore.aggregator.online`),\n  metric2=avg(`guardicore.aggregator.offline`)\n},\nby: {`dt.entity.guardicore:console`}\n| fieldsAdd entity_name = entityName(`dt.entity.guardicore:console`)\n| fieldsAdd entity_id = `dt.entity.guardicore:console`\n| fieldsAdd entity_url = concat(\"/ui/apps/dynatrace.classic.technologies/ui/entity/\", entity_id)\n| fieldsAdd entity = concat(\"[\", entity_name, \"]\", \"(\", entity_url, \")\")\n| fieldsAdd `Aggregators Online` = arrayLast(metric1)\n| fieldsAdd `Aggregators Offline` = arrayLast(metric2)\n| sort entity_name asc\n| fields entity, `Aggregators Online`, `Aggregators Offline`\n| limit 20",
+            "visualization": "table",
+            "visualizationSettings": {
+                "table": {
+                    "columnTypeOverrides": [
+                        {
+                            "id": 913702.4000000004,
+                            "fields": [
+                                "entity"
+                            ],
+                            "value": "markdown"
+                        }
+                    ]
+                },
+                "autoSelectVisualization": false,
+                "thresholds": []
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "17": {
+            "title": "Aggregators Online",
+            "type": "data",
+            "query": "timeseries average = avg(`guardicore.aggregator.online`), by: {`dt.entity.guardicore:console`}\n| sort arrayAvg(average) desc\n| fieldsAdd name=entityName(`dt.entity.guardicore:console`)\n| fieldsAdd name = coalesce(name, \"environment\")\n| fieldsRemove `dt.entity.guardicore:console`\n| limit 20",
+            "visualization": "lineChart",
+            "visualizationSettings": {
+                "chartSettings": {
+                    "truncationMode": "middle",
+                    "leftYAxisSettings": {
+                        "label": "Aggregators Online",
+                        "isLabelVisible": true
+                    },
+                    "xAxisLabel": "timeframe",
+                    "xAxisScaling": "analyzedTimeframe",
+                    "fieldMapping": {
+                        "leftAxisValues": [
+                            "average"
+                        ],
+                        "timestamp": "timeframe"
+                    }
+                },
+                "autoSelectVisualization": true,
+                "thresholds": [],
+                "dataMapping": {
+                    "displayedFields": [
+                        "name"
+                    ]
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "18": {
+            "title": "Aggregators Offline",
+            "type": "data",
+            "query": "timeseries average = avg(`guardicore.aggregator.offline`), by: {`dt.entity.guardicore:console`}\n| sort arrayAvg(average) desc\n| fieldsAdd name=entityName(`dt.entity.guardicore:console`)\n| fieldsAdd name = coalesce(name, \"environment\")\n| fieldsRemove `dt.entity.guardicore:console`\n| limit 20",
+            "visualization": "lineChart",
+            "visualizationSettings": {
+                "chartSettings": {
+                    "truncationMode": "middle",
+                    "leftYAxisSettings": {
+                        "label": "Aggregators Offline",
+                        "isLabelVisible": true
+                    },
+                    "xAxisLabel": "timeframe",
+                    "xAxisScaling": "analyzedTimeframe",
+                    "fieldMapping": {
+                        "leftAxisValues": [
+                            "average"
+                        ],
+                        "timestamp": "timeframe"
+                    }
+                },
+                "autoSelectVisualization": true,
+                "thresholds": [],
+                "dataMapping": {
+                    "displayedFields": [
+                        "name"
+                    ]
+                }
+            },
+            "querySettings": {
+                "maxResultRecords": 1000,
+                "defaultScanLimitGbytes": 500,
+                "maxResultMegaBytes": 1,
+                "defaultSamplingRatio": 10,
+                "enableSampling": false
+            },
+            "davis": {
+                "enabled": false,
+                "davisVisualization": {
+                    "isAvailable": true
+                }
+            }
+        },
+        "19": {
+            "type": "markdown",
+            "content": "\n"
+        }
+    },
+    "layouts": {
+        "1": {
+            "x": 2,
+            "y": 0,
+            "w": 22,
+            "h": 4
+        },
+        "2": {
+            "x": 0,
+            "y": 0,
+            "w": 2,
+            "h": 3
+        },
+        "3": {
+            "x": 0,
+            "y": 4,
+            "w": 24,
+            "h": 1
+        },
+        "4": {
+            "x": 0,
+            "y": 5,
+            "w": 4,
+            "h": 3
+        },
+        "5": {
+            "x": 4,
+            "y": 5,
+            "w": 4,
+            "h": 3
+        },
+        "6": {
+            "x": 8,
+            "y": 5,
+            "w": 4,
+            "h": 3
+        },
+        "7": {
+            "x": 12,
+            "y": 5,
+            "w": 12,
+            "h": 3
+        },
+        "8": {
+            "x": 0,
+            "y": 8,
+            "w": 24,
+            "h": 1
+        },
+        "9": {
+            "x": 0,
+            "y": 9,
+            "w": 24,
+            "h": 1
+        },
+        "10": {
+            "x": 0,
+            "y": 10,
+            "w": 24,
+            "h": 1
+        },
+        "11": {
+            "x": 0,
+            "y": 11,
+            "w": 8,
+            "h": 4
+        },
+        "12": {
+            "x": 8,
+            "y": 11,
+            "w": 8,
+            "h": 4
+        },
+        "13": {
+            "x": 16,
+            "y": 11,
+            "w": 8,
+            "h": 4
+        },
+        "14": {
+            "x": 0,
+            "y": 15,
+            "w": 24,
+            "h": 1
+        },
+        "15": {
+            "x": 0,
+            "y": 16,
+            "w": 24,
+            "h": 1
+        },
+        "16": {
+            "x": 0,
+            "y": 17,
+            "w": 8,
+            "h": 5
+        },
+        "17": {
+            "x": 8,
+            "y": 17,
+            "w": 8,
+            "h": 5
+        },
+        "18": {
+            "x": 16,
+            "y": 17,
+            "w": 8,
+            "h": 5
+        },
+        "19": {
+            "x": 0,
+            "y": 21,
+            "w": 24,
+            "h": 1
+        }
+    },
+    "importedWithCode": false,
+    "settings": {
+        "gridLayout": {
+            "mode": "responsive",
+            "columnsCount": 24
+        }
+    }
+}

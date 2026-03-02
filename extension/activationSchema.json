@@ -1,0 +1,203 @@
+{
+  "$schema": "https://artifactory.lab.dynatrace.org/artifactory/configuration-core-release/com/dynatrace/configuration/configuration-core-schema/0.419.0.20220620152643/configuration-core-schema-0.419.0.20220620152643.jar!/1/schema_strict_static.json",
+  "types": {
+    "custom:guardicore-console": {
+      "type": "object",
+      "displayName": "Guardicore Console",
+      "summaryPattern": "{url} ({business_unit})",
+      "properties": {
+        "url": {
+          "displayName": "Console URL",
+          "description": "Guardicore console URL (e.g., https://customer-12345.saas.guardicore.com)",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ],
+          "maxItems": 1
+        },
+        "use_credential_vault": {
+          "displayName": "Use Credential Vault",
+          "description": "Use the Dynatrace Credential Vault for storing the credentials",
+          "documentation": "You must first create an entry in the vault of type **user and password** and scope **Extension authentication**",
+          "type": "boolean",
+          "nullable": true,
+          "maxObjects": 1
+        },
+        "credential_vault_id": {
+          "displayName": "Select vault credentials",
+          "nullable": true,
+          "type": "text",
+          "subType": "credential",
+          "referencedType": "USERNAME_PASSWORD",
+          "maxObjects": 1,
+          "precondition": {
+            "type": "EQUALS",
+            "property": "use_credential_vault",
+            "expectedValue": true
+          }
+        },
+        "username": {
+          "displayName": "Username",
+          "description": "Username for API authentication",
+          "type": "text",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          ],
+          "maxItems": 1,
+          "precondition": {
+            "type": "NOT",
+            "precondition": {
+              "type": "EQUALS",
+              "property": "use_credential_vault",
+              "expectedValue": true
+            }
+          }
+        },
+        "password": {
+          "displayName": "Password",
+          "description": "Password for API authentication",
+          "type": "secret",
+          "nullable": false,
+          "default": "",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ],
+          "maxItems": 1,
+          "precondition": {
+            "type": "NOT",
+            "precondition": {
+              "type": "EQUALS",
+              "property": "use_credential_vault",
+              "expectedValue": true
+            }
+          }
+        },
+        "business_unit": {
+          "displayName": "Business Unit",
+          "description": "Business unit identifier (e.g., claro_ti, bcc, starone)",
+          "type": "text",
+          "nullable": false,
+          "default": "auto",
+          "constraints": [
+            {
+              "type": "LENGTH",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          ],
+          "maxItems": 1
+        },
+        "enabled": {
+          "displayName": "Enabled",
+          "description": "Enable or disable monitoring for this console",
+          "type": "boolean",
+          "nullable": false,
+          "default": true,
+          "maxItems": 1
+        }
+      }
+    },
+    "pythonRemote": {
+      "type": "object",
+      "displayName": "Guardicore Extension Configuration",
+      "properties": {
+        "consoles": {
+          "displayName": "Guardicore Consoles",
+          "type": "list",
+          "items": {
+            "type": {
+              "$ref": "#/types/custom:guardicore-console"
+            }
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 20,
+          "metaData": {
+            "addItemButton": "Add console"
+          }
+        },
+        "collection_interval": {
+          "displayName": "Collection Interval (seconds)",
+          "description": "How often to collect metrics from Guardicore APIs",
+          "type": "integer",
+          "nullable": false,
+          "default": 300,
+          "maxItems": 1,
+          "constraints": [
+            {
+              "type": "RANGE",
+              "minimum": 60,
+              "maximum": 3600
+            }
+          ]
+        },
+        "timeout": {
+          "displayName": "API Timeout (seconds)",
+          "description": "Timeout for API requests to Guardicore",
+          "type": "integer",
+          "nullable": false,
+          "default": 30,
+          "maxItems": 1,
+          "constraints": [
+            {
+              "type": "RANGE",
+              "minimum": 10,
+              "maximum": 120
+            }
+          ]
+        },
+        "verify_ssl": {
+          "displayName": "Verify SSL Certificates",
+          "description": "Verify SSL certificates when connecting to Guardicore APIs",
+          "type": "boolean",
+          "nullable": false,
+          "default": true,
+          "maxItems": 1
+        },
+        "debug_logging": {
+          "displayName": "Debug Logging",
+          "description": "Enable detailed debug logging for troubleshooting",
+          "type": "boolean",
+          "nullable": false,
+          "default": false,
+          "maxItems": 1
+        }
+      }
+    }
+  },
+  "dynatrace": "1",
+  "description": "Guardicore Aggregator Monitoring Extension configuration",
+  "schemaId": "python-extension.activation",
+  "displayName": "Guardicore Aggregator Monitor",
+  "ownerProductManagement": "Claro Brasil",
+  "ownerDevelopment": "Yamana",
+  "maturity": "GENERAL_AVAILABILITY",
+  "allowedScopes": [
+    "tenant"
+  ],
+  "multiObject": false,
+  "properties": {
+    "pythonRemote": {
+      "displayName": "Guardicore Configuration",
+      "type": {
+        "$ref": "#/types/pythonRemote"
+      }
+    }
+  }
+}

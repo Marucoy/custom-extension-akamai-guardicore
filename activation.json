@@ -1,0 +1,18 @@
+{
+  "pythonRemote": {
+    "consoles": [
+      {"url": "{{GC_1_URL}}", "username": "{{GC_1_USER}}", "password": "{{GC_1_PASS}}", "business_unit": "claro_ti", "enabled": false},
+      {"url": "{{GC_7_URL}}", "username": "{{GC_2_USER}}", "password": "{{GC_2_PASS}}", "business_unit": "bcc", "enabled": false},
+      {"url": "{{GC_3_URL}}", "username": "{{GC_3_USER}}", "password": "{{GC_3_PASS}}", "business_unit": "starone", "enabled": true},
+      {"url": "{{GC_4_URL}}", "username": "{{GC_4_USER}}", "password": "{{GC_4_PASS}}", "business_unit": "eng_video_onpremise", "enabled": true},
+      {"url": "{{GC_5_URL}}", "username": "{{GC_5_USER}}", "password": "{{GC_5_PASS}}", "business_unit": "eng_video_cloud", "enabled": false},
+      {"url": "{{GC_6_URL}}", "username": "{{GC_6_USER}}", "password": "{{GC_6_PASS}}", "business_unit": "eng_residencial", "enabled": false},
+      {"url": "{{GC_2_URL}}", "username": "{{GC_7_USER}}", "password": "{{GC_7_PASS}}", "business_unit": "eng_fixa_movel", "enabled": false},
+      {"url": "{{GC_8_URL}}", "username": "{{GC_8_USER}}", "password": "{{GC_8_PASS}}", "business_unit": "telmex_embratel", "enabled": false}
+    ],
+    "collection_interval": 120,
+    "timeout": 30,
+    "verify_ssl": true,
+    "debug_logging": true
+  }
+}
